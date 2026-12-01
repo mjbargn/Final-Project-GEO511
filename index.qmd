@@ -43,8 +43,7 @@ NYCountyEmployData <- nys_any_dataset(json_link = "https://data.ny.gov/resource/
 
 #"NYVehicleData <- nys_pull_dataset(dataset = "w4pv-hbkt", where = "record_type = 'VEH'", limit = 250000, timeout_sec = 120) #Since this dataset was found inside the catalog, we don't need API Endpoint. This code also filtered the data to only see Vehicles!
 
-write.csv(NYVehicleData, "data/NYVehicleData.csv")
-file.exists("data/NYVehicleData.csv")
+NYVehicleData <- read_csv("data/NYVehicleData.csv")
 ```
 
 # Vehicle Registrations Per County Map for NY:
