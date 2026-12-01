@@ -156,7 +156,7 @@ ggplot(Relationship_map,
        aes(x = Registrations_Per_1000,
            y = employment_rate)) +
 
-  geom_point(color = "blue",
+  geom_point(color = "navyblue",
              size = 3,
              alpha = 0.75) +
 
