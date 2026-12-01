@@ -48,6 +48,7 @@ NYVehicleData <- nys_pull_dataset(dataset = "w4pv-hbkt", where = "record_type = 
 # Vehicle Registrations Per County Map for NY:
 
 ```{r}
+
 Sys.getenv("CENSUS_API_KEY")
 file.edit("~/.renviron")
 
@@ -56,29 +57,52 @@ CountyNY_Pop <- get_acs(geography = "county",
                         state = "NY",
                         year = 2024,
                         survey = "acs5")
+CountyNY_Pop <- CountyNY_Pop %>%
+  mutate(
+    county = NAME %>%
+      str_remove(", New York$") %>%
+      str_remove(" County$") %>%
+      str_to_lower() %>%
+      str_trim()
+  ) %>%
+  select(county, Population = estimate)
 
 
-NYS_Counties <- counties( state = "NY", cb = TRUE, year = 2024)
 
 Vehicle_byCounty <- NYVehicleData %>%
   group_by(county)%>%
   summarise(
-    registrations = n())
+    registrations = n(),
+.groups = "drop")%>%
+  mutate(
+    county = county %>%
+      str_remove(" County$") %>%
+      str_to_lower() %>%
+      str_trim()
+  )
 
+Vehicle_bypop <-Vehicle_byCounty %>%
+  left_join(CountyNY_Pop, by = "county") %>%
+  mutate(
+    Registrations_Per_1000 =
+      ( registrations/ Population) * 1000
+  ) %>%
+  arrange(desc(Registrations_Per_1000))
+
+NYS_Counties <- counties( state = "NY", cb = TRUE, year = 2024)
 NYS_Counties <- NYS_Counties %>%
   mutate(
     county = NAMELSAD %>%
-      str_remove(" County$"))
-
-Vehicle_byCounty <- Vehicle_byCounty %>%
-  mutate(county = str_to_title(county))
+      str_remove(" County$") %>%
+      str_to_lower()%>%
+      str_trim())
   
 NY_CarOwnership_Map <- NYS_Counties %>%
-  left_join(Vehicle_byCounty, by = "county")
+  left_join(Vehicle_bypop, by = "county")
 
 ggplot(NY_CarOwnership_Map)+
-  geom_sf(aes(fill = registrations), color ="yellow", linewidth = 0.2)+
-  scale_fill_viridis_c( option = "plasma", na.value = "grey80")
+  geom_sf(aes(fill = Registrations_Per_1000), color ="white", linewidth = 0.2)+
+  scale_fill_viridis_c( option = "plasma", na.value = "grey80") +
   labs(title = "Car registrations by county in New York State", fill = "Registrations")
 
 ```
