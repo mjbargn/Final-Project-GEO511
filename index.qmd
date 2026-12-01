@@ -48,6 +48,14 @@ NYVehicleData <- nys_pull_dataset(dataset = "w4pv-hbkt", where = "record_type = 
 # Vehicle Registrations Per County Map for NY:
 
 ```{r}
+Sys.getenv("CENSUS_API_KEY")
+file.edit("~/.renviron")
+
+CountyNY_Pop <- get_acs(geography = "county",
+                        variables = c (population = "B01003_001"),
+                        state = "NY",
+                        year = 2024,
+                        survey = "acs5")
 
 
 NYS_Counties <- counties( state = "NY", cb = TRUE, year = 2024)
