@@ -56,7 +56,8 @@ CountyNY_Pop <- get_acs(geography = "county",
                         variables = c (population = "B01003_001"),
                         state = "NY",
                         year = 2024,
-                        survey = "acs5")
+                        survey = "acs5", key = Sys.getenv("CENSUS_API_KEY")
+)
 CountyNY_Pop <- CountyNY_Pop %>%
   mutate(
     county = NAME %>%
