@@ -101,8 +101,8 @@ NY_CarOwnership_Map <- NYS_Counties %>%
   left_join(Vehicle_bypop, by = "county")
 
 ggplot(NY_CarOwnership_Map)+
-  geom_sf(aes(fill = Registrations_Per_1000), color ="white", linewidth = 0.2)+
-  scale_fill_viridis_c( option = "white", na.value = "grey80") +
+  geom_sf(aes(fill = Registrations_Per_1000), color ="black", linewidth = 0.2)+
+  scale_fill_viridis_c( option = "mako", na.value = "grey80") +
   labs(title = "Car registrations by County in New York State per 1000 Residents", fill = "Registrations per 1,000 Residents", subtitle = "Sources:Data.ny.gov / US Census Data" )
 ```
 
@@ -131,10 +131,52 @@ ggplot(Employment_map)+
   scale_fill_viridis_c( option = "cividis", na.value = "grey80") +
   labs(title = "The Employment Rate by County in New York State", fill = "Employment Rate", subtitle = "Sources:Data.ny.gov")
 ```
+# Map of the relationship between Car ownership and Employment
+```{r}
+Relationship_map <- Vehicle_bypop%>%
+  select(
+    county,
+    registrations,
+    Population,
+    Registrations_Per_1000
+  ) %>%
+  inner_join(
+    Employment_byCounty %>%
+      select(
+        county,
+        employed,
+        laborforce,
+        employment_rate
+      ),
+    by = "county"
+  )
 
-# Conclusions
+ggplot(Relationship_map,
+       aes(x = Registrations_Per_1000,
+           y = employment_rate)) +
 
-Clear summary adequately describing the results and putting them in context. Discussion of further questions and ways to continue investigation.
+  geom_point(color = "blue",
+             size = 3,
+             alpha = 0.75) +
+
+  geom_smooth(method = "lm",
+              se = TRUE,
+              color = "red") +
+
+  labs(
+    title = "The Relationship Between Car Ownership and Employment Rates in New York",
+    subtitle = "Comparing New York State Counties",
+    x = "Vehicle Registrations per 1,000 Residents",
+    y = "Employment Rate (%)",
+    caption = "Sources: Data.ny.gov and US Census Data"
+  ) +
+
+  theme_minimal()
+```
+
+
+# Is There a Relationship?
+It does seem to be the case there is some relationship between car ownership and employment rate in NY. However, it is not the strongest correlation! 
 
 # References
 
