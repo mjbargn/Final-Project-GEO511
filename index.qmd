@@ -128,7 +128,7 @@ Employment_map <- NYS_Counties %>%
   left_join( Employment_byCounty, by = "county")
 
 ggplot(Employment_map)+
-  geom_sf(aes(fill = employment_rate ), color ="white", linewidth = 0.2)+
+  geom_sf(aes(fill = employment_rate ), color ="black", linewidth = 0.2)+
   scale_fill_viridis_c( option = "cividis", na.value = "grey80") +
   labs(title = "The Employment Rate by County in New York State", fill = "Employment Rate", subtitle = "Sources:Data.ny.gov")
 ```
