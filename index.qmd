@@ -4,6 +4,7 @@ author: "Michael Bargnesi"
 subtitle: "Data: Data.ny.gov"
 date: today
 date-format: long
+backgroundcolor: "#fdf0d5"
 ---
 
 # Do Cars Matter For Employment?
