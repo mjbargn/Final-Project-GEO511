@@ -18,6 +18,7 @@ The data that is being used within this project is found on the Data.ny.gov webs
 
 ```{r}
 #|message: false 
+#|echo: false
 #'install.packages("nysOpenData")
 #'installed.packages("tigris")
 #'install.packages("tidycensus")
@@ -33,7 +34,8 @@ options(tigris_use_cache = TRUE)
 # Download the Data
 
 ```{r}
-
+#|message: false 
+#|echo: false
 
 Catalog_NY <- nys_list_datasets()
 Catalog_NY[ grepl("County Employment Data", Catalog_NY$title, ignore.case = TRUE), c("key", "uid", "title")] #This code gives us a full catalog of all the datasets available, unfortunately our Employment data cannot be found here so we have to manual find the API Endpoint
@@ -49,7 +51,8 @@ NYVehicleData <- read_csv("data/NYVehicleData.csv")
 # Vehicle Registrations Per County Map for NY:
 
 ```{r}
-
+#|message: false 
+#|echo: false
 #'Sys.getenv("CENSUS_API_KEY")
 
 CountyNY_Pop <- get_acs(geography = "county",
@@ -110,6 +113,8 @@ ggplot(NY_CarOwnership_Map)+
 # Employment Rate Map for NY:
 
 ```{r}
+#|message: false 
+#|echo: false
 Employment_byCounty <- NYCountyEmployData %>%
   filter(
     str_ends(area, "County"),
@@ -134,6 +139,8 @@ ggplot(Employment_map)+
 ```
 # Map of the relationship between Car ownership and Employment
 ```{r}
+#|message: false 
+#|echo: false
 Relationship_map <- Vehicle_bypop%>%
   select(
     county,
