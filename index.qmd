@@ -1,7 +1,7 @@
 ---
-title: "The Relationship Between Car Ownership and Employment Rate in New York State"
+title: "What Can Cars Tell Us About Employment?"
 author: "Michael Bargnesi"
-subtitle: "Data: Data.ny.gov"
+subtitle: "The Relationship Between Car Ownership and Employment Rate in New York State"
 date: today
 date-format: long
 format:
@@ -15,7 +15,7 @@ format:
     toc-title: Headings
 ---
 
-# Do Cars Matter For Employment?
+# Do Cars Really Matter For Employment?
 
 According to the US Census, roughly 70 percent of Americans drive alone to work using some type of personal vehicle, while just 3.7 percent use public transportation (True Driving Cost, 2026). With the effects of climate change escalating, climate organizations and scientists have conducted research on how car pollution has contributed to the increase of CO2 emissions. They found that cars and vans make up 48% of global transport Carbon Dioxide, which makes up 20.7% of total global CO2 emissions emitted (Fleck, 2023). A common proposal to address these emissions is some form of regulation on the amount of CO2 that can be emitted from cars.
 
