@@ -21,7 +21,7 @@ format:
 
 According to the US Census, roughly 70 percent of Americans drive alone to work using some type of personal vehicle, while just 3.7 percent use public transportation (True Driving Cost, 2026). With the effects of climate change escalating, climate organizations and scientists have conducted research on how car pollution has contributed to the increase of CO2 emissions. They found that cars and vans make up 48% of global transport Carbon Dioxide, which makes up 20.7% of total global CO2 emissions emitted (Fleck, 2023). A common proposal to address these emissions is some form of regulation on the amount of CO2 that can be emitted from cars.
 
-A common argument levied against these regulations is that it raises car prices, and since most Americans depend on cars to get to work, it would be disadvantageous to the economy (Wholf, 2025). So with this mind, the goal of this project is to see if there is a strong relationship between car ownership and employment rate.
+A common argument levied against these regulations is that it raises car prices, and since most Americans depend on cars to get to work, it would be disadvantageous to the economy (Wholf, 2025). So with this in mind, the goal of this project is to see if there is a strong relationship between car ownership and employment rate.
 
 If so, what do these questions reveal about future environmental regulations on CO2 emissions, and how can other disciplines (Sociology, Geography,etc.) use this for their own research!
 
@@ -248,10 +248,43 @@ ggplot(Relationship_map,
   theme_minimal()
 ```
 
+
+
+#Correlation Coefficient
+
+```{r}
+#| message: false
+#| warning: false
+Coefficient<- cor(
+  Relationship_map$Registrations_Per_1000,
+  Relationship_map$employment_rate,
+  use = "complete.obs",
+  method = "pearson"
+)
+
+print(Coefficient)
+```
+
+
+
 # Is There a Relationship?
 
-While it does seem to be the case that there is a relationship between car ownership and employment rate in NY, it is not the strongest correlation! Most of the counties tend to cluster around the upper right side of the scatterplot; however, they are going in an upward direction, indicating some positive relationship.
+While it does seem to be the case that there is a relationship between car ownership and employment rate in NY, it is not the strongest correlation, only a .4 coefficient. Most of the counties tend to cluster around the upper right side of the scatterplot; however, they are going in an upward direction, indicating some positive relationship.
 
 #Conclusion
 
+Based on the research, there is a positive relationship between car ownership and employment rate. That being said, the relationship is not a strong one, as many counties have similar employment rates with vastly different levels of vehicle registrations.
 
+One thing to note is that this research does not suggest or argue that car ownership is the singular reason why employment is high or low in some areas. Various factors play a role in employment opportunities (education, access to services, etc.).
+
+There is an uneven spatial distribution of vehicle registrations. Rural areas where found to have higher density of vehicle registrations, while urban areas where found to have less per resident.
+
+These findings will help determine how environmental regulations on CO2 emissions should be implemented.
+
+#Limitations
+
+The vehicle registrations per 1,000 residents does not represent the percentage of residents that own a car, multiple cars can be registered under one person. Not a true representation of car ownership.
+
+Employment rate is calculated by dividing the number of employed people by the labor force. Labor force is not a representation of all people, only does who are unemployed or employed.
+
+This research uses county-level data, and therefore is not a great representation of individual needs. Places like NYC also have low car ownership, but great public transportation. Car ownership, by itself, is not a good indicator of employment rate!
