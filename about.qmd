@@ -4,6 +4,10 @@ title: "Sources"
 
 Fleck, A. (2023, September 22). Cars cause biggest share of transportation CO₂ emissions. Statista. https://www.statista.com/chart/30890/estimated-share-of-co2-emissions-in-the-transportation-sector/
 
+NYS DMV. (2026). Vehicle, snowmobile, and boat registrations. State of New York. https://data.ny.gov/Transportation/Vehicle-Snowmobile-and-Boat-Registrations/w4pv-hbkt/about_data
+
+New York State Department of Labor. (2026). County employment data. State of New York. https://data.ny.gov/Economic-Development/County-Employment-Data/4v74-29eq/about_data
+
 True Driving Cost. (2026, September 26). How Americans get to work: Transportation mode data. https://truedrivingcost.com/articles/how-americans-get-to-work
 
 Wholf, T. J. (2025, August 1). Repealing rule to curb greenhouse gas emissions will increase gas prices, Trump administration's own analysis finds. CBS News. https://www.cbsnews.com/news/epa-rule-greenhouse-gas-emissions-gas-prices/
