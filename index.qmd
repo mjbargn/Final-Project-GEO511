@@ -1,15 +1,24 @@
 ---
-title: "The Relationship between Car Ownership and Employment Rate in New York State"
+title: "The Relationship Between Car Ownership and Employment Rate in New York State"
 author: "Michael Bargnesi"
 subtitle: "Data: Data.ny.gov"
 date: today
 date-format: long
-theme: minty
-
-
+format:
+  html:
+    theme: minty
+    code-fold: true 
+    Code-summary: "Code"
+    toc: true
+    toc-location:right
+    toc-expand: true
+    toc-title: Headings
+    
+    
 ---
 
 # Do Cars Matter For Employment?
+
 According to the US Census, roughly 70 percent of Americans drive alone to work using some type of personal vehicle, while just 3.7 percent use public transportation (True Driving Cost, 2026). With the effects of climate change escalating, climate organizations and scientists have conducted research on how car pollution has contributed to the increase of CO2 emissions. They found that cars and vans make up 48% of global transport Carbon Dioxide, which makes up 20.7% of total global CO2 emissions emitted (Fleck, 2023). A common proposal to address these emissions is some form of regulation on the amount of CO2 that can be emitted from cars.
 
 A common argument levied against these regulations is that it raises car prices, and since most Americans depend on cars to get to work, it would be disadvantageous to the economy (Wholf, 2025). So with this mind, the goal of this project is to see if there is a strong relationship between car ownership and employment rate.
@@ -18,10 +27,8 @@ If so, what do these questions reveal about future environmental regulations on 
 
 I will be using the State of New York as an example to demonstrate this relationship. All data used within this project came from Data.NY.Gov, New York's official Open Data Portal.
 
-
-
-
 # Download / Load Required Packages
+
 ```{r}
 #| message: false
 #| warning: false
@@ -37,10 +44,8 @@ library("tigris")
 options(tigris_use_cache = TRUE)
 ```
 
-
-
-
 # Download the Data
+
 ```{r}
 #| message: false
 #| warning: false
@@ -56,10 +61,8 @@ Vehicle_byCounty_Full <- read_csv(
 )
 ```
 
-
-
-
 # Vehicle Registrations Per County Map for NY:
+
 ```{r}
 #| message: false
 #| warning: false
@@ -123,10 +126,8 @@ ggplot(NY_CarOwnership_Map)+
   labs(title = "Car Registrations by County in New York State per 1000 Residents", fill = "Registrations per 1,000 Residents", subtitle = "Sources:Data.ny.gov / US Census Data" )
 ```
 
+# Table Showing Top 10 Counties in NY with highest Registrations per 1,000 Residents
 
-
-
-#Table Showing Top 10 Counties in NY with highest Registrations per 1,000 Residents
 ```{r}
 #| message: false
 #| warning: false
@@ -149,10 +150,8 @@ knitr::kable(
 )
 ```
 
-
-
-
 # Employment Rate Map for NY:
+
 ```{r}
 #| message: false
 #| warning: false
@@ -179,10 +178,8 @@ ggplot(Employment_map)+
   labs(title = "The Employment Rate by County in New York State", fill = "Employment Rate(%)", subtitle = "Sources:Data.ny.gov")
 ```
 
+# Table Showing Top 10 Counties in NY with Highest Employment Rate
 
-
-
-#Table Showing Top 10 Counties in NY with Highest Employment Rate
 ```{r}
 #| message: false
 #| warning: false
@@ -205,11 +202,8 @@ knitr::kable(
 )
 ```
 
-
-
-
-
 # Map of the relationship between Car ownership and Employment
+
 ```{r}
 #| message: false
 #| warning: false
@@ -254,9 +248,10 @@ ggplot(Relationship_map,
   theme_minimal()
 ```
 
-
-
-
 # Is There a Relationship?
-It does seem to be the case that there is a relationship between car ownership and employment rate in NY. However, it is not the strongest correlation! 
+
+While it does seem to be the case that there is a relationship between car ownership and employment rate in NY, it is not the strongest correlation! Most of the counties tend to cluster around the upper right side of the scatterplot; however, they are going in an upward direction, indicating some positive relationship.
+
+#Conclusion
+
 
