@@ -161,10 +161,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#download-the-data" id="toc-download-the-data" class="nav-link" data-scroll-target="#download-the-data">Download the Data</a></li>
   <li><a href="#vehicle-registrations-per-county-map-for-ny" id="toc-vehicle-registrations-per-county-map-for-ny" class="nav-link" data-scroll-target="#vehicle-registrations-per-county-map-for-ny">Vehicle Registrations Per County Map for NY:</a></li>
   <li><a href="#table-showing-top-10-counties-in-ny-with-highest-registrations-per-1000-residents" id="toc-table-showing-top-10-counties-in-ny-with-highest-registrations-per-1000-residents" class="nav-link" data-scroll-target="#table-showing-top-10-counties-in-ny-with-highest-registrations-per-1000-residents">Table Showing Top 10 Counties in NY with highest Registrations per 1,000 Residents</a></li>
-  <li><a href="#employment-rate-map-for-ny" id="toc-employment-rate-map-for-ny" class="nav-link" data-scroll-target="#employment-rate-map-for-ny">Employment Rate Map for NY:</a></li>
-  <li><a href="#table-showing-top-10-counties-in-ny-with-highest-employment-rate" id="toc-table-showing-top-10-counties-in-ny-with-highest-employment-rate" class="nav-link" data-scroll-target="#table-showing-top-10-counties-in-ny-with-highest-employment-rate">Table Showing Top 10 Counties in NY with Highest Employment Rate</a></li>
+  <li><a href="#employment-rate-map-for-ny" id="toc-employment-rate-map-for-ny" class="nav-link" data-scroll-target="#employment-rate-map-for-ny">2025 Employment Rate Map for NY:</a></li>
+  <li><a href="#table-showing-top-10-counties-in-ny-with-the-highest-employment-rate-in-2025" id="toc-table-showing-top-10-counties-in-ny-with-the-highest-employment-rate-in-2025" class="nav-link" data-scroll-target="#table-showing-top-10-counties-in-ny-with-the-highest-employment-rate-in-2025">Table Showing Top 10 Counties in NY with The Highest Employment Rate in 2025</a></li>
   <li><a href="#map-of-the-relationship-between-car-ownership-and-employment" id="toc-map-of-the-relationship-between-car-ownership-and-employment" class="nav-link" data-scroll-target="#map-of-the-relationship-between-car-ownership-and-employment">Map of the relationship between Car ownership and Employment</a></li>
+  <li><a href="#correlation-coefficient" id="toc-correlation-coefficient" class="nav-link" data-scroll-target="#correlation-coefficient">Correlation Coefficient</a></li>
   <li><a href="#is-there-a-relationship" id="toc-is-there-a-relationship" class="nav-link" data-scroll-target="#is-there-a-relationship">Is There a Relationship?</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
   </ul>
 </nav>
     </div>
@@ -307,13 +310,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a>      <span class="fu">str_to_lower</span>()<span class="sc">%&gt;%</span></span>
 <span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a>      <span class="fu">str_trim</span>())</span>
 <span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a>NY_CarOwnership_Map <span class="ot">&lt;-</span> NYS_Counties <span class="sc">%&gt;%</span></span>
-<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(Vehicle_bypop, <span class="at">by =</span> <span class="st">"county"</span>)</span>
-<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(NY_CarOwnership_Map)<span class="sc">+</span></span>
-<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="fu">aes</span>(<span class="at">fill =</span> Registrations_Per_1000), <span class="at">color =</span><span class="st">"black"</span>, <span class="at">linewidth =</span> <span class="fl">0.2</span>)<span class="sc">+</span></span>
-<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_viridis_c</span>( <span class="at">option =</span> <span class="st">"mako"</span>, <span class="at">na.value =</span> <span class="st">"grey80"</span>) <span class="sc">+</span></span>
-<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Car Registrations by County in New York State per 1000 Residents"</span>, <span class="at">fill =</span> <span class="st">"Registrations per 1,000 Residents"</span>, <span class="at">subtitle =</span> <span class="st">"Sources:Data.ny.gov / US Census Data"</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a><span class="co">#'mean(Vehicle_bypop$Registrations_Per_1000, na.rm = TRUE)- only used to get average of registrations in all counties for analysis </span></span>
+<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a>NY_CarOwnership_Map <span class="ot">&lt;-</span> NYS_Counties <span class="sc">%&gt;%</span></span>
+<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(Vehicle_bypop, <span class="at">by =</span> <span class="st">"county"</span>)</span>
+<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(NY_CarOwnership_Map)<span class="sc">+</span></span>
+<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="fu">aes</span>(<span class="at">fill =</span> Registrations_Per_1000), <span class="at">color =</span><span class="st">"black"</span>, <span class="at">linewidth =</span> <span class="fl">0.2</span>)<span class="sc">+</span></span>
+<span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_viridis_c</span>( <span class="at">option =</span> <span class="st">"mako"</span>, <span class="at">na.value =</span> <span class="st">"grey80"</span>) <span class="sc">+</span></span>
+<span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Car Registrations by County in New York State per 1000 Residents"</span>, <span class="at">fill =</span> <span class="st">"Registrations per 1,000 Residents"</span>, <span class="at">subtitle =</span> <span class="st">"Sources:Data.ny.gov / US Census Data"</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -323,6 +328,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
+<p>In order to produce an “accurate” model, I had to divide total registrations over population and times it by 1000, to get the per 1,000 residents numbers.</p>
+<p>The Car registrations are based on vehicles registered in NY’s DMV. Therefore, it is possible for multiple vehicles to be under one person. This could explain why Hamilton County has the highest registrations, even though it has a small population.</p>
+<p>New York City’s low car registrations could be explained by their extensive public transportation and walk able city.</p>
+<p>The average car registration per 1,000 residents for all counties was 804</p>
 </section>
 <section id="table-showing-top-10-counties-in-ny-with-highest-registrations-per-1000-residents" class="level1">
 <h1>Table Showing Top 10 Counties in NY with highest Registrations per 1,000 Residents</h1>
@@ -402,31 +411,37 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section>
 <section id="employment-rate-map-for-ny" class="level1">
-<h1>Employment Rate Map for NY:</h1>
+<h1>2025 Employment Rate Map for NY:</h1>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>Employment_byCounty <span class="ot">&lt;-</span> NYCountyEmployData <span class="sc">%&gt;%</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">str_ends</span>(area, <span class="st">"County"</span>),</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    year <span class="sc">==</span> <span class="dv">2025</span>,</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    month <span class="sc">==</span> <span class="dv">12</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">employment_rate =</span> (employed <span class="sc">/</span> laborforce) <span class="sc">*</span> <span class="dv">100</span>,</span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">county =</span> area <span class="sc">%&gt;%</span></span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>      <span class="fu">str_remove</span>(<span class="st">" County$"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>      <span class="fu">str_to_lower</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>      <span class="fu">str_trim</span>()</span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>Employment_map <span class="ot">&lt;-</span> NYS_Counties <span class="sc">%&gt;%</span></span>
-<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>( Employment_byCounty, <span class="at">by =</span> <span class="st">"county"</span>)</span>
-<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(Employment_map)<span class="sc">+</span></span>
-<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="fu">aes</span>(<span class="at">fill =</span> employment_rate ), <span class="at">color =</span><span class="st">"black"</span>, <span class="at">linewidth =</span> <span class="fl">0.2</span>)<span class="sc">+</span></span>
-<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_viridis_c</span>( <span class="at">option =</span> <span class="st">"cividis"</span>, <span class="at">na.value =</span> <span class="st">"grey80"</span>) <span class="sc">+</span></span>
-<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"The Employment Rate by County in New York State"</span>, <span class="at">fill =</span> <span class="st">"Employment Rate(%)"</span>, <span class="at">subtitle =</span> <span class="st">"Sources:Data.ny.gov"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    year <span class="sc">==</span> <span class="dv">2025</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">employment_rate =</span> (employed <span class="sc">/</span> laborforce) <span class="sc">*</span> <span class="dv">100</span>,</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">county =</span> area <span class="sc">%&gt;%</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>      <span class="fu">str_remove</span>(<span class="st">" County$"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>      <span class="fu">str_to_lower</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>      <span class="fu">str_trim</span>()</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(county) <span class="sc">%&gt;%</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">employment_rate =</span> <span class="fu">mean</span>(employment_rate, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a><span class="co">#'mean(Employment_byCounty$employment_rate, na.rm = TRUE)- only used for average of all counties employment rate for analysis</span></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>Employment_map <span class="ot">&lt;-</span> NYS_Counties <span class="sc">%&gt;%</span></span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>( Employment_byCounty, <span class="at">by =</span> <span class="st">"county"</span>)</span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(Employment_map)<span class="sc">+</span></span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="fu">aes</span>(<span class="at">fill =</span> employment_rate ), <span class="at">color =</span><span class="st">"black"</span>, <span class="at">linewidth =</span> <span class="fl">0.2</span>)<span class="sc">+</span></span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_viridis_c</span>( <span class="at">option =</span> <span class="st">"cividis"</span>, <span class="at">na.value =</span> <span class="st">"grey80"</span>) <span class="sc">+</span></span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"The 2025 Employment Rate by County in New York State"</span>, <span class="at">fill =</span> <span class="st">"Employment Rate(%)"</span>, <span class="at">subtitle =</span> <span class="st">"Sources:Data.ny.gov"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -436,9 +451,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
+<p>After getting the data, we had to filter to the year 2025(latest employment data) and average all 12 months in order to get our employment by county data. Beware that the employment rate equation is employed / labor force x 100</p>
+<p>What you’ll notice is that employment rate is very low in Hamilton County, Kings County and Bronx County, in fact, the average employment rate for the year 2025 was 96.03, Hamilton county and Bronx county fell way below that. (Hamilton County - 94.68, Kings County - 94.62 , Bronx County - 92.98)</p>
+<p>Notice that Hudson bay area has higher employment than rest of the State.</p>
 </section>
-<section id="table-showing-top-10-counties-in-ny-with-highest-employment-rate" class="level1">
-<h1>Table Showing Top 10 Counties in NY with Highest Employment Rate</h1>
+<section id="table-showing-top-10-counties-in-ny-with-the-highest-employment-rate-in-2025" class="level1">
+<h1>Table Showing Top 10 Counties in NY with The Highest Employment Rate in 2025</h1>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -456,12 +474,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
 <span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>  Top_Employment_Counties,</span>
 <span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"County"</span>, <span class="st">"Employment Rate (%)"</span>),</span>
-<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption =</span> <span class="st">"Top 10 New York Counties by Employment Rate"</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption =</span> <span class="st">"Top 10 New York Counties by Employment Rate in 2025"</span></span>
 <span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
-<caption>Top 10 New York Counties by Employment Rate</caption>
+<caption>Top 10 New York Counties by Employment Rate in 2025</caption>
 <thead>
 <tr class="header">
 <th style="text-align: left;">County</th>
@@ -470,44 +488,44 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">putnam</td>
-<td style="text-align: right;">97.23</td>
-</tr>
-<tr class="even">
 <td style="text-align: left;">saratoga</td>
-<td style="text-align: right;">97.16</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">rockland</td>
 <td style="text-align: right;">97.02</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;">putnam</td>
+<td style="text-align: right;">96.94</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">rockland</td>
+<td style="text-align: right;">96.76</td>
+</tr>
+<tr class="even">
 <td style="text-align: left;">nassau</td>
-<td style="text-align: right;">96.95</td>
+<td style="text-align: right;">96.70</td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;">columbia</td>
+<td style="text-align: right;">96.70</td>
+</tr>
+<tr class="even">
 <td style="text-align: left;">dutchess</td>
-<td style="text-align: right;">96.89</td>
+<td style="text-align: right;">96.67</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">westchester</td>
-<td style="text-align: right;">96.85</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">albany</td>
-<td style="text-align: right;">96.79</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">suffolk</td>
-<td style="text-align: right;">96.68</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">genesee</td>
 <td style="text-align: right;">96.63</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">cayuga</td>
+<td style="text-align: left;">albany</td>
+<td style="text-align: right;">96.63</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">yates</td>
 <td style="text-align: right;">96.59</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">genesee</td>
+<td style="text-align: right;">96.56</td>
 </tr>
 </tbody>
 </table>
@@ -519,7 +537,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>Relationship_map <span class="ot">&lt;-</span> Vehicle_bypop<span class="sc">%&gt;%</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>Relationship_map <span class="ot">&lt;-</span> Vehicle_bypop <span class="sc">%&gt;%</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    county,</span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    registrations,</span>
@@ -530,34 +548,33 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    Employment_byCounty <span class="sc">%&gt;%</span></span>
 <span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>      <span class="fu">select</span>(</span>
 <span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>        county,</span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>        employed,</span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>        laborforce,</span>
-<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>        employment_rate</span>
-<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>      ),</span>
-<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">by =</span> <span class="st">"county"</span></span>
-<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(Relationship_map,</span>
-<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>       <span class="fu">aes</span>(<span class="at">x =</span> Registrations_Per_1000,</span>
-<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>           <span class="at">y =</span> employment_rate)) <span class="sc">+</span></span>
-<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">"navyblue"</span>,</span>
-<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>             <span class="at">size =</span> <span class="dv">3</span>,</span>
-<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>             <span class="at">alpha =</span> <span class="fl">0.75</span>) <span class="sc">+</span></span>
-<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>,</span>
-<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>              <span class="at">se =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>              <span class="at">color =</span> <span class="st">"red"</span>) <span class="sc">+</span></span>
-<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"The Relationship Between Car Ownership and Employment Rates in New York"</span>,</span>
-<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Comparing New York State Counties"</span>,</span>
-<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Vehicle Registrations (Per 1,000 Residents)"</span>,</span>
-<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Employment Rate (%)"</span>,</span>
-<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Sources: Data.ny.gov and US Census Data"</span></span>
-<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>        employment_rate</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>      ),</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">by =</span> <span class="st">"county"</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(Relationship_map,</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>       <span class="fu">aes</span>(<span class="at">x =</span> Registrations_Per_1000,</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>           <span class="at">y =</span> employment_rate)) <span class="sc">+</span></span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">"navyblue"</span>,</span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>             <span class="at">size =</span> <span class="dv">3</span>,</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>             <span class="at">alpha =</span> <span class="fl">0.75</span>) <span class="sc">+</span></span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>,</span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>              <span class="at">se =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>              <span class="at">color =</span> <span class="st">"red"</span>) <span class="sc">+</span></span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"The Relationship Between Car Ownership and Employment Rates in New York"</span>,</span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Comparing New York State Counties"</span>,</span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Vehicle Registrations (Per 1,000 Residents)"</span>,</span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Employment Rate (%)"</span>,</span>
+<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Sources: Data.ny.gov and US Census Data"</span></span>
+<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -567,7 +584,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>#Correlation Coefficient</p>
+</section>
+<section id="correlation-coefficient" class="level1">
+<h1>Correlation Coefficient</h1>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -581,19 +600,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(Coefficient)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.4644954</code></pre>
+<pre><code>[1] 0.5210687</code></pre>
 </div>
 </div>
 </section>
 <section id="is-there-a-relationship" class="level1">
 <h1>Is There a Relationship?</h1>
-<p>While it does seem to be the case that there is a relationship between car ownership and employment rate in NY, it is not the strongest correlation, only a .4 coefficient. Most of the counties tend to cluster around the upper right side of the scatterplot; however, they are going in an upward direction, indicating some positive relationship.</p>
-<p>#Conclusion</p>
+<p>While it does seem to be the case that there is a relationship between car ownership and employment rate in NY, it is not the strongest correlation, only a .5 coefficient. Most of the counties tend to cluster around the upper right side of the scatterplot; however, they are going in an upward direction, indicating some positive relationship.</p>
+</section>
+<section id="conclusion" class="level1">
+<h1>Conclusion</h1>
 <p>Based on the research, there is a positive relationship between car ownership and employment rate. That being said, the relationship is not a strong one, as many counties have similar employment rates with vastly different levels of vehicle registrations.</p>
 <p>One thing to note is that this research does not suggest or argue that car ownership is the singular reason why employment is high or low in some areas. Various factors play a role in employment opportunities (education, access to services, etc.).</p>
 <p>There is an uneven spatial distribution of vehicle registrations. Rural areas where found to have higher density of vehicle registrations, while urban areas where found to have less per resident.</p>
 <p>These findings will help determine how environmental regulations on CO2 emissions should be implemented.</p>
-<p>#Limitations</p>
+</section>
+<section id="limitations" class="level1">
+<h1>Limitations</h1>
 <p>The vehicle registrations per 1,000 residents does not represent the percentage of residents that own a car, multiple cars can be registered under one person. Not a true representation of car ownership.</p>
 <p>Employment rate is calculated by dividing the number of employed people by the labor force. Labor force is not a representation of all people, only does who are unemployed or employed.</p>
 <p>This research uses county-level data, and therefore is not a great representation of individual needs. Places like NYC also have low car ownership, but great public transportation. Car ownership, by itself, is not a good indicator of employment rate!</p>
