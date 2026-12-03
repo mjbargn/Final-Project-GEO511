@@ -123,7 +123,7 @@ NY_CarOwnership_Map <- NYS_Counties %>%
 ggplot(NY_CarOwnership_Map)+
   geom_sf(aes(fill = Registrations_Per_1000), color ="black", linewidth = 0.2)+
   scale_fill_viridis_c( option = "mako", na.value = "grey80") +
-  labs(title = "Car Registrations by County in New York State per 1000 Residents", fill = "Registrations per 1,000 Residents", subtitle = "Sources:Data.ny.gov / US Census Data" )
+  labs(title = "Car Registrations by County in New York State per 1000 Residents", fill = "Registrations per 1,000 Residents", subtitle = "Sources: NYS DMV (2026) & U.S. Census Bureau (2024) & U.S. Census Bureau (2024)" )
 ```
 
 In order to produce an "accurate" model, I had to divide total registrations over population and times it by 1000, to get the per 1,000 residents numbers.
@@ -190,7 +190,7 @@ Employment_map <- NYS_Counties %>%
 ggplot(Employment_map)+
   geom_sf(aes(fill = employment_rate ), color ="black", linewidth = 0.2)+
   scale_fill_viridis_c( option = "cividis", na.value = "grey80") +
-  labs(title = "The 2025 Employment Rate by County in New York State", fill = "Employment Rate(%)", subtitle = "Sources:Data.ny.gov")
+  labs(title = "The 2025 Employment Rate by County in New York State", fill = "Employment Rate(%)", subtitle = "New York State Department of Labor (2026),  U.S. Census Bureau (2024) & U.S. Census Bureau (2024)")
 ```
 
 After getting the data, we had to filter to the year 2025(latest employment data) and average all 12 months in order to get our employment by county data. Beware that the employment rate equation is employed / labor force x 100
@@ -263,7 +263,7 @@ ggplot(Relationship_map,
     subtitle = "Comparing New York State Counties",
     x = "Vehicle Registrations (Per 1,000 Residents)",
     y = "Employment Rate (%)",
-    caption = "Sources: Data.ny.gov and US Census Data"
+    caption = "Sources: NYS DMV (2026) & New York State Department of Labor (2026)"
   ) +
 
   theme_minimal()
