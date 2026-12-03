@@ -206,7 +206,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="do-cars-matter-for-employment" class="level1">
 <h1>Do Cars Matter For Employment?</h1>
 <p>According to the US Census, roughly 70 percent of Americans drive alone to work using some type of personal vehicle, while just 3.7 percent use public transportation (True Driving Cost, 2026). With the effects of climate change escalating, climate organizations and scientists have conducted research on how car pollution has contributed to the increase of CO2 emissions. They found that cars and vans make up 48% of global transport Carbon Dioxide, which makes up 20.7% of total global CO2 emissions emitted (Fleck, 2023). A common proposal to address these emissions is some form of regulation on the amount of CO2 that can be emitted from cars.</p>
-<p>A common argument levied against these regulations is that it raises car prices, and since most Americans depend on cars to get to work, it would be disadvantageous to the economy (Wholf, 2025). So with this mind, the goal of this project is to see if there is a strong relationship between car ownership and employment rate.</p>
+<p>A common argument levied against these regulations is that it raises car prices, and since most Americans depend on cars to get to work, it would be disadvantageous to the economy (Wholf, 2025). So with this in mind, the goal of this project is to see if there is a strong relationship between car ownership and employment rate.</p>
 <p>If so, what do these questions reveal about future environmental regulations on CO2 emissions, and how can other disciplines (Sociology, Geography,etc.) use this for their own research!</p>
 <p>I will be using the State of New York as an example to demonstrate this relationship. All data used within this project came from Data.NY.Gov, New York’s official Open Data Portal.</p>
 </section>
@@ -567,11 +567,36 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
+<p>#Correlation Coefficient</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>Coefficient<span class="ot">&lt;-</span> <span class="fu">cor</span>(</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  Relationship_map<span class="sc">$</span>Registrations_Per_1000,</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  Relationship_map<span class="sc">$</span>employment_rate,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">use =</span> <span class="st">"complete.obs"</span>,</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">"pearson"</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(Coefficient)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.4644954</code></pre>
+</div>
+</div>
 </section>
 <section id="is-there-a-relationship" class="level1">
 <h1>Is There a Relationship?</h1>
-<p>While it does seem to be the case that there is a relationship between car ownership and employment rate in NY, it is not the strongest correlation! Most of the counties tend to cluster around the upper right side of the scatterplot; however, they are going in an upward direction, indicating some positive relationship.</p>
+<p>While it does seem to be the case that there is a relationship between car ownership and employment rate in NY, it is not the strongest correlation, only a .4 coefficient. Most of the counties tend to cluster around the upper right side of the scatterplot; however, they are going in an upward direction, indicating some positive relationship.</p>
 <p>#Conclusion</p>
+<p>Based on the research, there is a positive relationship between car ownership and employment rate. That being said, the relationship is not a strong one, as many counties have similar employment rates with vastly different levels of vehicle registrations.</p>
+<p>One thing to note is that this research does not suggest or argue that car ownership is the singular reason why employment is high or low in some areas. Various factors play a role in employment opportunities (education, access to services, etc.).</p>
+<p>There is an uneven spatial distribution of vehicle registrations. Rural areas where found to have higher density of vehicle registrations, while urban areas where found to have less per resident.</p>
+<p>These findings will help determine how environmental regulations on CO2 emissions should be implemented.</p>
+<p>#Limitations</p>
+<p>The vehicle registrations per 1,000 residents does not represent the percentage of residents that own a car, multiple cars can be registered under one person. Not a true representation of car ownership.</p>
+<p>Employment rate is calculated by dividing the number of employed people by the labor force. Labor force is not a representation of all people, only does who are unemployed or employed.</p>
+<p>This research uses county-level data, and therefore is not a great representation of individual needs. Places like NYC also have low car ownership, but great public transportation. Car ownership, by itself, is not a good indicator of employment rate!</p>
 
 
 </section>
