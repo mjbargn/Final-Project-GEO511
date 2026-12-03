@@ -10,7 +10,7 @@ format:
     code-fold: true 
     Code-summary: "Code"
     toc: true
-    toc-location:right
+    toc-location: right
     toc-expand: true
     toc-title: Headings
     
