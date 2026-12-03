@@ -6,7 +6,8 @@ date: today
 date-format: long
 backgroundcolor: "#fdf0d5"
 title-block-banner: "#fdf0a3"
-format: html
+format:
+  html:default
 
 ---
 
