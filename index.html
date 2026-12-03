@@ -9,7 +9,7 @@
 <meta name="author" content="Michael Bargnesi">
 <meta name="dcterms.date" content="2026-12-03">
 
-<title>The Relationship between Car Ownership and Employment Rate in New York State – GEO511_FinalProject</title>
+<title>The Relationship Between Car Ownership and Employment Rate in New York State – GEO511_FinalProject</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-e59d40c8b2fa4420ca2e4b036d47012c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-2832954d20db2571f0c1de94c496bdbd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -115,7 +115,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 </head>
 
-<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -151,13 +151,29 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">Headings</h2>
+   
+  <ul>
+  <li><a href="#do-cars-matter-for-employment" id="toc-do-cars-matter-for-employment" class="nav-link active" data-scroll-target="#do-cars-matter-for-employment">Do Cars Matter For Employment?</a></li>
+  <li><a href="#download-load-required-packages" id="toc-download-load-required-packages" class="nav-link" data-scroll-target="#download-load-required-packages">Download / Load Required Packages</a></li>
+  <li><a href="#download-the-data" id="toc-download-the-data" class="nav-link" data-scroll-target="#download-the-data">Download the Data</a></li>
+  <li><a href="#vehicle-registrations-per-county-map-for-ny" id="toc-vehicle-registrations-per-county-map-for-ny" class="nav-link" data-scroll-target="#vehicle-registrations-per-county-map-for-ny">Vehicle Registrations Per County Map for NY:</a></li>
+  <li><a href="#table-showing-top-10-counties-in-ny-with-highest-registrations-per-1000-residents" id="toc-table-showing-top-10-counties-in-ny-with-highest-registrations-per-1000-residents" class="nav-link" data-scroll-target="#table-showing-top-10-counties-in-ny-with-highest-registrations-per-1000-residents">Table Showing Top 10 Counties in NY with highest Registrations per 1,000 Residents</a></li>
+  <li><a href="#employment-rate-map-for-ny" id="toc-employment-rate-map-for-ny" class="nav-link" data-scroll-target="#employment-rate-map-for-ny">Employment Rate Map for NY:</a></li>
+  <li><a href="#table-showing-top-10-counties-in-ny-with-highest-employment-rate" id="toc-table-showing-top-10-counties-in-ny-with-highest-employment-rate" class="nav-link" data-scroll-target="#table-showing-top-10-counties-in-ny-with-highest-employment-rate">Table Showing Top 10 Counties in NY with Highest Employment Rate</a></li>
+  <li><a href="#map-of-the-relationship-between-car-ownership-and-employment" id="toc-map-of-the-relationship-between-car-ownership-and-employment" class="nav-link" data-scroll-target="#map-of-the-relationship-between-car-ownership-and-employment">Map of the relationship between Car ownership and Employment</a></li>
+  <li><a href="#is-there-a-relationship" id="toc-is-there-a-relationship" class="nav-link" data-scroll-target="#is-there-a-relationship">Is There a Relationship?</a></li>
+  </ul>
+</nav>
+    </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">The Relationship between Car Ownership and Employment Rate in New York State</h1>
+<h1 class="title">The Relationship Between Car Ownership and Employment Rate in New York State</h1>
 <p class="subtitle lead">Data: Data.ny.gov</p>
 </div>
 
@@ -197,6 +213,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="download-load-required-packages" class="level1">
 <h1>Download / Load Required Packages</h1>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">#'install.packages("nysOpenData")</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co">#'installed.packages("tigris")</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">#'install.packages("tidycensus")</span></span>
@@ -207,28 +225,37 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"sf"</span>)</span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"tigris"</span>)</span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">tigris_use_cache =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 </section>
 <section id="download-the-data" class="level1">
 <h1>Download the Data</h1>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>Catalog_NY <span class="ot">&lt;-</span> <span class="fu">nys_list_datasets</span>()</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>Catalog_NY[ <span class="fu">grepl</span>(<span class="st">"County Employment Data"</span>, Catalog_NY<span class="sc">$</span>title, <span class="at">ignore.case =</span> <span class="cn">TRUE</span>), <span class="fu">c</span>(<span class="st">"key"</span>, <span class="st">"uid"</span>, <span class="st">"title"</span>)] <span class="co">#This code gives us a full catalog of all the datasets available, unfortunately our Employment data cannot be found here so we have to manual find the API Endpoint</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 0 × 3
 # ℹ 3 variables: key &lt;chr&gt;, uid &lt;chr&gt;, title &lt;chr&gt;</code></pre>
 </div>
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>NYCountyEmployData <span class="ot">&lt;-</span> <span class="fu">nys_any_dataset</span>(<span class="at">json_link =</span> <span class="st">"https://data.ny.gov/resource/4v74-29eq.json"</span>, <span class="at">limit =</span> <span class="dv">250000</span>) <span class="co">#Since we couldn't find the website on the catalog, we use this code with the website API Endpoint to get the dataset</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>Vehicle_byCounty_Full <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(</span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"data/Vehicle_byCounty_Full.csv"</span></span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 </section>
 <section id="vehicle-registrations-per-county-map-for-ny" class="level1">
 <h1>Vehicle Registrations Per County Map for NY:</h1>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">#'Sys.getenv("CENSUS_API_KEY")</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>CountyNY_Pop <span class="ot">&lt;-</span> <span class="fu">get_acs</span>(<span class="at">geography =</span> <span class="st">"county"</span>,</span>
@@ -287,6 +314,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="fu">aes</span>(<span class="at">fill =</span> Registrations_Per_1000), <span class="at">color =</span><span class="st">"black"</span>, <span class="at">linewidth =</span> <span class="fl">0.2</span>)<span class="sc">+</span></span>
 <span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_viridis_c</span>( <span class="at">option =</span> <span class="st">"mako"</span>, <span class="at">na.value =</span> <span class="st">"grey80"</span>) <span class="sc">+</span></span>
 <span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Car Registrations by County in New York State per 1000 Residents"</span>, <span class="at">fill =</span> <span class="st">"Registrations per 1,000 Residents"</span>, <span class="at">subtitle =</span> <span class="st">"Sources:Data.ny.gov / US Census Data"</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -295,8 +323,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>#Table Showing Top 10 Counties in NY with highest Registrations per 1,000 Residents</p>
+</section>
+<section id="table-showing-top-10-counties-in-ny-with-highest-registrations-per-1000-residents" class="level1">
+<h1>Table Showing Top 10 Counties in NY with highest Registrations per 1,000 Residents</h1>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>Top_Vehicle_Counties <span class="ot">&lt;-</span> Vehicle_bypop <span class="sc">%&gt;%</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(Registrations_Per_1000)) <span class="sc">%&gt;%</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">10</span>) <span class="sc">%&gt;%</span></span>
@@ -313,6 +345,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"County"</span>, <span class="st">"Vehicle Registrations per 1,000 Residents"</span>),</span>
 <span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption =</span> <span class="st">"Top 10 New York Counties by Vehicle Registrations per 1,000 Residents"</span></span>
 <span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <caption>Top 10 New York Counties by Vehicle Registrations per 1,000 Residents</caption>
@@ -371,6 +404,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="employment-rate-map-for-ny" class="level1">
 <h1>Employment Rate Map for NY:</h1>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>Employment_byCounty <span class="ot">&lt;-</span> NYCountyEmployData <span class="sc">%&gt;%</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">str_ends</span>(area, <span class="st">"County"</span>),</span>
@@ -392,6 +427,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="fu">aes</span>(<span class="at">fill =</span> employment_rate ), <span class="at">color =</span><span class="st">"black"</span>, <span class="at">linewidth =</span> <span class="fl">0.2</span>)<span class="sc">+</span></span>
 <span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_viridis_c</span>( <span class="at">option =</span> <span class="st">"cividis"</span>, <span class="at">na.value =</span> <span class="st">"grey80"</span>) <span class="sc">+</span></span>
 <span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"The Employment Rate by County in New York State"</span>, <span class="at">fill =</span> <span class="st">"Employment Rate(%)"</span>, <span class="at">subtitle =</span> <span class="st">"Sources:Data.ny.gov"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -400,8 +436,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>#Table Showing Top 10 Counties in NY with Highest Employment Rate</p>
+</section>
+<section id="table-showing-top-10-counties-in-ny-with-highest-employment-rate" class="level1">
+<h1>Table Showing Top 10 Counties in NY with Highest Employment Rate</h1>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>Top_Employment_Counties <span class="ot">&lt;-</span> Employment_byCounty <span class="sc">%&gt;%</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(employment_rate)) <span class="sc">%&gt;%</span></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">10</span>) <span class="sc">%&gt;%</span></span>
@@ -418,6 +458,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"County"</span>, <span class="st">"Employment Rate (%)"</span>),</span>
 <span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption =</span> <span class="st">"Top 10 New York Counties by Employment Rate"</span></span>
 <span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <caption>Top 10 New York Counties by Employment Rate</caption>
@@ -476,6 +517,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="map-of-the-relationship-between-car-ownership-and-employment" class="level1">
 <h1>Map of the relationship between Car ownership and Employment</h1>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>Relationship_map <span class="ot">&lt;-</span> Vehicle_bypop<span class="sc">%&gt;%</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    county,</span>
@@ -515,6 +558,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
 <span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -526,7 +570,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="is-there-a-relationship" class="level1">
 <h1>Is There a Relationship?</h1>
-<p>It does seem to be the case that there is a relationship between car ownership and employment rate in NY. However, it is not the strongest correlation!</p>
+<p>While it does seem to be the case that there is a relationship between car ownership and employment rate in NY, it is not the strongest correlation! Most of the counties tend to cluster around the upper right side of the scatterplot; however, they are going in an upward direction, indicating some positive relationship.</p>
+<p>#Conclusion</p>
 
 
 </section>
