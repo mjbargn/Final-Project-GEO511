@@ -5,15 +5,20 @@ subtitle: "Data: Data.ny.gov"
 date: today
 date-format: long
 backgroundcolor: "#fdf0d5"
+title-block-banner: "#00A"
+format: html
+
 ---
 
 # Do Cars Matter For Employment?
+According to the US Census, roughly 70 percent of Americans drive alone to work using some type of personal vehicle, while just 3.7 percent use public transportation (True Driving Cost, 2026). With the effects of climate change escalating, climate organizations and scientists have conducted research on how car pollution has contributed to the increase of CO2 emissions. They found that cars and vans make up 48% of global transport Carbon Dioxide, which makes up 20.7% of total global CO2 emissions emitted (Fleck, 2023). A common proposal to address these emissions is some form of regulation on the amount of CO2 that can be emitted from cars.
 
-In the State of New York, car dependency has become an important fact within the work culture for many New Yorkers across the state. The question this project will look at is what is the relationship between car ownership and the employment rate in different parts of the state? Will we find places that have high car ownership also to have greater job opportunities and employment rate?
+A common argument levied against these regulations is that it raises car prices, and since most Americans depend on cars to get to work, it would be disadvantageous to the economy (Wholf, 2025). So with this mind, the goal of this project is to see if there is a strong relationship between car ownership and employment rate.
 
-If so, how can this research be used to help those who don't own a car, still have access to job opportunities across the state? The answers to these questions can help other disciplines (Sociology, Geography, etc.) make breakthrough analysis on car dependency and job culture in the United States, especially in New York State!
+If so, what do these questions reveal about future environmental regulations on CO2 emissions, and how can other disciplines (Sociology, Geography,etc.) use this for their own research!
 
-The data that is being used within this project is found on the Data.ny.gov website. The following code below elaborates on how I obtained it and
+I will be using the State of New York as an example to demonstrate this relationship. All data used within this project came from Data.NY.Gov, New York's official Open Data Portal.
+
 
 # Download / Load Required Packages
 
@@ -108,7 +113,7 @@ NY_CarOwnership_Map <- NYS_Counties %>%
 ggplot(NY_CarOwnership_Map)+
   geom_sf(aes(fill = Registrations_Per_1000), color ="black", linewidth = 0.2)+
   scale_fill_viridis_c( option = "mako", na.value = "grey80") +
-  labs(title = "Car registrations by County in New York State per 1000 Residents", fill = "Registrations per 1,000 Residents", subtitle = "Sources:Data.ny.gov / US Census Data" )
+  labs(title = "Car Registrations by County in New York State per 1000 Residents", fill = "Registrations per 1,000 Residents", subtitle = "Sources:Data.ny.gov / US Census Data" )
 ```
 
 # Employment Rate Map for NY:
@@ -187,6 +192,10 @@ ggplot(Relationship_map,
 # Is There a Relationship?
 It does seem to be the case there is some relationship between car ownership and employment rate in NY. However, it is not the strongest correlation! 
 
-# References
+# References (Cited in APA form)
 
-All sources are cited in a consistent manner
+Fleck, A. (2023, September 22). Cars cause biggest share of transportation CO₂ emissions. Statista. https://www.statista.com/chart/30890/estimated-share-of-co2-emissions-in-the-transportation-sector/
+
+True Driving Cost. (2026, September 26). How Americans get to work: Transportation mode data. https://truedrivingcost.com/articles/how-americans-get-to-work
+
+Wholf, T. J. (2025, August 1). Repealing rule to curb greenhouse gas emissions will increase gas prices, Trump administration's own analysis finds. CBS News. https://www.cbsnews.com/news/epa-rule-greenhouse-gas-emissions-gas-prices/
