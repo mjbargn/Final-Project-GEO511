@@ -10,4 +10,8 @@ New York State Department of Labor. (2026). County employment data. State of New
 
 True Driving Cost. (2026, September 26). How Americans get to work: Transportation mode data. https://truedrivingcost.com/articles/how-americans-get-to-work
 
+U.S. Census Bureau. (2024). 2024 TIGER/Line shapefiles: Counties. https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html
+
+U.S. Census Bureau. (2024). B01003: Total population (American Community Survey 5-year estimates). https://data.census.gov/table/ACSDT5Y2024.B01003
+
 Wholf, T. J. (2025, August 1). Repealing rule to curb greenhouse gas emissions will increase gas prices, Trump administration's own analysis finds. CBS News. https://www.cbsnews.com/news/epa-rule-greenhouse-gas-emissions-gas-prices/
