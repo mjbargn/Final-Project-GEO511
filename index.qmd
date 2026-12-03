@@ -190,7 +190,7 @@ Employment_map <- NYS_Counties %>%
 ggplot(Employment_map)+
   geom_sf(aes(fill = employment_rate ), color ="black", linewidth = 0.2)+
   scale_fill_viridis_c( option = "cividis", na.value = "grey80") +
-  labs(title = "The 2025 Employment Rate by County in New York State", fill = "Employment Rate(%)", subtitle = "New York State Department of Labor (2026),  U.S. Census Bureau (2024) & U.S. Census Bureau (2024)")
+  labs(title = "The 2025 Employment Rate by County in New York State", fill = "Employment Rate(%)", subtitle = "Source: New York State Department of Labor (2026),  U.S. Census Bureau (2024) & U.S. Census Bureau (2024)")
 ```
 
 After getting the data, we had to filter to the year 2025(latest employment data) and average all 12 months in order to get our employment by county data. Beware that the employment rate equation is employed / labor force x 100
