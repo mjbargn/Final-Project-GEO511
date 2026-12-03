@@ -254,27 +254,7 @@ ggplot(Relationship_map,
   theme_minimal()
 ```
 
-```{r}
-Vehicle_Sample_Distribution <- Vehicle_bypop %>%
-  left_join(CountyNY_Pop, by = "county") %>%
-  mutate(
-    sample_share = registrations / sum(registrations) * 100,
-    population_share = Population / sum(Population) * 100
-  ) %>%
-  arrange(desc(sample_share)) %>%
-  select(
-    county,
-    registrations,
-    sample_share,
-    population_share
-  )
 
-knitr::kable(
-  Vehicle_Sample_Distribution,
-  digits = 2,
-  caption = "Comparison of Vehicle Sample Distribution and County Population Distribution"
-)
-```
 
 
 # Is There a Relationship?
