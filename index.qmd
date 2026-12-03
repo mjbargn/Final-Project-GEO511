@@ -4,10 +4,8 @@ author: "Michael Bargnesi"
 subtitle: "Data: Data.ny.gov"
 date: today
 date-format: long
-backgroundcolor: "#fdf0d5"
-title-block-banner: "#fdf0a3"
-format:
-  html:default
+theme: minty
+
 
 ---
 
