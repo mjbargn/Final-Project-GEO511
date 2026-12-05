@@ -21,9 +21,9 @@ According to the US Census, roughly 70 percent of Americans drive alone to work 
 
 A common argument levied against these regulations however, is that it raises car prices, and since most Americans depend on cars to get to work, it would be disadvantageous to the economy (Wholf, 2025). This statement, and the unfortunate rolling back of climate regulations, inspired me to explore a relationship between car ownership and employment rate.
 
-So for this project I am going to explore the relationship between car ownership and employment rate in New York state. Due to its massive size, New York state relies heavily on cars to get to places of work and job opportunities. The question I would like to explore is how does car ownership determine the employment rate found in a particular county in New York state? Will we find places that have high car ownership to also have greater employment rate? And will it also show lower car ownership with low employment rate? The answers to these questions could be used to draft future economic policies, or be used in academic analyzes.
+So for this project I am going to explore the relationship between car ownership and employment rate in New York state. Due to its massive size, New York state relies heavily on cars to get to places of work and job opportunities. The question I would like to explore is how does car ownership determine the employment rate found in a particular county in New York state? Will we find places that have high car ownership to also have a greater employment rate? And will it also show lower car ownership with a low employment rate? The answers to these questions could be used to draft future economic policies, or be used in academic analyzes.
 
-All data used within this project came from Data.NY.Gov, New York's official Open Data Portal.
+Data used within this project came from Data.NY.Gov, New York's official Open Data Portal, and the US Census Bureau.
 
 # Download / Load Required Packages
 
@@ -97,11 +97,11 @@ Vehicle_byCounty <- Vehicle_byCounty_Full %>%
     !is.na(county),
     county != "",
     county != "out-of-state"
-  )
+  ) #' Had to make sure out of state did not count in this research, since we want only NY counties, and then I created a standard county ID for left_joins
 
 
 Vehicle_bypop <- Vehicle_byCounty %>%
-  left_join(CountyNY_Pop, by = "county") %>%
+  left_join(CountyNY_Pop, by = "county") %>% #' this code is combining the data with the county name, that in the earlier code above we had to create, to create a similar county ID in both datasets to combine with.
   mutate(
     Registrations_Per_1000 =
       (registrations / Population) * 1000
@@ -114,9 +114,11 @@ NYS_Counties <- NYS_Counties %>%
     county = NAMELSAD %>%
       str_remove(" County$") %>%
       str_to_lower()%>%
-      str_trim())
-  
+      str_trim()) #'This code is getting the county for NY from Tigris package. I made NAMELSAD equal with county to create common ID for left_joins.
+
+ 
 #'mean(Vehicle_bypop$Registrations_Per_1000, na.rm = TRUE)- only used to get average of registrations in all counties for analysis 
+
 
 NY_CarOwnership_Map <- NYS_Counties %>%
   left_join(Vehicle_bypop, by = "county")
@@ -181,9 +183,11 @@ Employment_byCounty <- NYCountyEmployData %>%
   summarise(
     employment_rate = mean(employment_rate, na.rm = TRUE),
     .groups = "drop"
-  )
+  ) #This code is getting the employment rate and averaging all 12 months from 2025 into one stat for all 62 counties
+
 
 #'mean(Employment_byCounty$employment_rate, na.rm = TRUE)- only used for average of all counties employment rate for analysis
+
 
 Employment_map <- NYS_Counties %>%
   left_join( Employment_byCounty, by = "county")
@@ -246,6 +250,7 @@ Relationship_map <- Vehicle_bypop %>%
     by = "county"
   )
 
+#' We are creating a relationship map using a scatterplot to showcase the relationship between car ownership and employment. Method lm is creating a linear regression map for establishing a relationship
 
 ggplot(Relationship_map,
        aes(x = Registrations_Per_1000,
@@ -268,6 +273,7 @@ ggplot(Relationship_map,
   ) +
 
   theme_minimal()
+
 ```
 
 # Correlation Coefficient
@@ -308,7 +314,7 @@ Regression_Table <- broom::tidy(Lin_Regression) %>%
   )
 
 
-#' this code creates a regression table to show case; P.value and Slope. I used the pivot_longer function to make the table into rows instead of columns!
+#' this code creates a regression table to show case the P.value and Slope. I used the pivot_longer function to make the table into rows instead of columns!
 
 knitr::kable(
   Regression_Table,
@@ -339,7 +345,7 @@ The hope with this project is that the relationship found in this data, can be u
 
 The vehicle registrations per 1,000 residents does not represent the percentage of residents that own a car, multiple cars can be registered under one person. Not a true representation of car ownership.
 
-Because of the massive difference between NYC car ownership from the rest of the state, it could have a bigger influence on this relationship. Further research should be done to examine how much of an influence NYC has on this relationship. 
+Because of the low car ownership in NYC from the rest of the state, it could have a disproportionate influence on this relationship. Further research should be done to examine how much of an influence NYC has on this relationship. 
 
 Employment rate is calculated by dividing the number of employed people by the labor force. Labor force is not a representation of all people, only does who are unemployed or employed.
 
