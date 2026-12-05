@@ -19,11 +19,11 @@ format:
 
 According to the US Census, roughly 70 percent of Americans drive alone to work using some type of personal vehicle, while just 3.7 percent use public transportation (True Driving Cost, 2026). With the effects of climate change escalating, climate organizations and scientists have conducted research on how car pollution has contributed to the increase of CO2 emissions. They found that cars and vans make up 48% of global transport Carbon Dioxide, which makes up 20.7% of total global CO2 emissions emitted (Fleck, 2023). A common proposal to address these emissions is some form of regulation on the amount of CO2 that can be emitted from cars.
 
-A common argument levied against these regulations is that it raises car prices, and since most Americans depend on cars to get to work, it would be disadvantageous to the economy (Wholf, 2025). So with this in mind, the goal of this project is to see if there is a strong relationship between car ownership and employment rate.
+A common argument levied against these regulations however, is that it raises car prices, and since most Americans depend on cars to get to work, it would be disadvantageous to the economy (Wholf, 2025). This statement, and the unfortunate rolling back of climate regulations, inspired me to explore a relationship between car ownership and employment rate.
 
-If so, what do these questions reveal about future environmental regulations on CO2 emissions, and how can other disciplines (Sociology, Geography,etc.) use this for their own research!
+So for this project I am going to explore the relationship between car ownership and employment rate in New York state. Due to its massive size, New York state relies heavily on cars to get to places of work and job opportunities. The question I would like to explore is how does car ownership determine the employment rate found in a particular county in New York state? Will we find places that have high car ownership to also have greater employment rate? And will it also show lower car ownership with low employment rate? The answers to these questions could be used to draft future economic policies, or be used in academic analyzes.
 
-I will be using the State of New York as an example to demonstrate this relationship. All data used within this project came from Data.NY.Gov, New York's official Open Data Portal.
+All data used within this project came from Data.NY.Gov, New York's official Open Data Portal.
 
 # Download / Load Required Packages
 
@@ -39,6 +39,7 @@ library("nysOpenData")
 library("knitr")
 library("sf")
 library("tigris")
+library("broom")
 options(tigris_use_cache = TRUE)
 ```
 
@@ -64,7 +65,7 @@ Vehicle_byCounty_Full <- read_csv(
 ```{r}
 #| message: false
 #| warning: false
-#'Sys.getenv("CENSUS_API_KEY")
+#'Sys.getenv("CENSUS_API_KEY") #Must be able to obtain a census API key through the US Census
 
 CountyNY_Pop <- get_acs(geography = "county",
                         variables = c (population = "B01003_001"),
@@ -274,6 +275,7 @@ ggplot(Relationship_map,
 ```{r}
 #| message: false
 #| warning: false
+
 Coefficient<- cor(
   Relationship_map$Registrations_Per_1000,
   Relationship_map$employment_rate,
@@ -283,6 +285,41 @@ Coefficient<- cor(
 
 print(Coefficient)
 ```
+# Linear Regression Table Showing the Relationship Between Car Ownership and Employment Rate
+```{r}
+#| message: false
+#| warning: false
+
+Lin_Regression <- lm(
+  employment_rate ~ Registrations_Per_1000,
+  data = Relationship_map
+) #' This code is allowing us to create a new object, that is showing a linear model of the employment and registration data, using our relational map
+
+Regression_Table <- broom::tidy(Employment_Model) %>%
+  filter(term == "Registrations_Per_1000") %>%
+  select(
+    Slope = estimate,
+    `P-value` = p.value
+  )%>%
+  tidyr::pivot_longer(
+    cols = everything(),
+    names_to = "Statistics",
+    values_to = "Result"
+  )
+
+
+#' this code creates a regression table to show case; P.value and Slope. I used the pivot_longer function to make the table into rows instead of columns!
+
+knitr::kable(
+  Regression_Table,
+  digits = 7,
+  caption = "The Linear Regression Table Showing Slope and P-value From the Relationship Map"
+)
+
+#' this code creates a table using the knitr package, and I used my already regression_table to showcase the p.value and Slope
+  
+```
+
 
 # Is There a Relationship?
 
@@ -296,11 +333,13 @@ One thing to note is that this research does not suggest or argue that car owner
 
 There is an uneven spatial distribution of vehicle registrations. Rural areas where found to have higher density of vehicle registrations, while urban areas where found to have less per resident.
 
-These findings will help determine how environmental regulations on CO2 emissions should be implemented.
+The hope with this project is that the relationship found in this data, can be used to draft economic policies to help address individuals, who lack adequate means of transportation, to be able to have access to job opportunities.
 
 # Limitations
 
 The vehicle registrations per 1,000 residents does not represent the percentage of residents that own a car, multiple cars can be registered under one person. Not a true representation of car ownership.
+
+Because of the massive difference between NYC car ownership from the rest of the state, it could have a bigger influence on this relationship. Further research should be done to examine how much of an influence NYC has on this relationship. 
 
 Employment rate is calculated by dividing the number of employed people by the labor force. Labor force is not a representation of all people, only does who are unemployed or employed.
 
