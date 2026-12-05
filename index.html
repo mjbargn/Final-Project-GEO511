@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Michael Bargnesi">
-<meta name="dcterms.date" content="2026-12-03">
+<meta name="dcterms.date" content="2026-12-05">
 
 <title>What Can Cars Tell Us About Employment? – GEO511_FinalProject</title>
 <style>
@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-e59d40c8b2fa4420ca2e4b036d47012c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-2832954d20db2571f0c1de94c496bdbd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -165,6 +165,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#table-showing-top-10-counties-in-ny-with-the-highest-employment-rate-in-2025" id="toc-table-showing-top-10-counties-in-ny-with-the-highest-employment-rate-in-2025" class="nav-link" data-scroll-target="#table-showing-top-10-counties-in-ny-with-the-highest-employment-rate-in-2025">Table Showing Top 10 Counties in NY with The Highest Employment Rate in 2025</a></li>
   <li><a href="#map-of-the-relationship-between-car-ownership-and-employment" id="toc-map-of-the-relationship-between-car-ownership-and-employment" class="nav-link" data-scroll-target="#map-of-the-relationship-between-car-ownership-and-employment">Map of the relationship between Car ownership and Employment</a></li>
   <li><a href="#correlation-coefficient" id="toc-correlation-coefficient" class="nav-link" data-scroll-target="#correlation-coefficient">Correlation Coefficient</a></li>
+  <li><a href="#linear-regression-table-showing-the-relationship-between-car-ownership-and-employment-rate" id="toc-linear-regression-table-showing-the-relationship-between-car-ownership-and-employment-rate" class="nav-link" data-scroll-target="#linear-regression-table-showing-the-relationship-between-car-ownership-and-employment-rate">Linear Regression Table Showing the Relationship Between Car Ownership and Employment Rate</a></li>
   <li><a href="#is-there-a-relationship" id="toc-is-there-a-relationship" class="nav-link" data-scroll-target="#is-there-a-relationship">Is There a Relationship?</a></li>
   <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
   <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
@@ -194,7 +195,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 3, 2026</p>
+      <p class="date">December 5, 2026</p>
     </div>
   </div>
   
@@ -209,9 +210,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="do-cars-really-matter-for-employment" class="level1">
 <h1>Do Cars Really Matter For Employment?</h1>
 <p>According to the US Census, roughly 70 percent of Americans drive alone to work using some type of personal vehicle, while just 3.7 percent use public transportation (True Driving Cost, 2026). With the effects of climate change escalating, climate organizations and scientists have conducted research on how car pollution has contributed to the increase of CO2 emissions. They found that cars and vans make up 48% of global transport Carbon Dioxide, which makes up 20.7% of total global CO2 emissions emitted (Fleck, 2023). A common proposal to address these emissions is some form of regulation on the amount of CO2 that can be emitted from cars.</p>
-<p>A common argument levied against these regulations is that it raises car prices, and since most Americans depend on cars to get to work, it would be disadvantageous to the economy (Wholf, 2025). So with this in mind, the goal of this project is to see if there is a strong relationship between car ownership and employment rate.</p>
-<p>If so, what do these questions reveal about future environmental regulations on CO2 emissions, and how can other disciplines (Sociology, Geography,etc.) use this for their own research!</p>
-<p>I will be using the State of New York as an example to demonstrate this relationship. All data used within this project came from Data.NY.Gov, New York’s official Open Data Portal.</p>
+<p>A common argument levied against these regulations however, is that it raises car prices, and since most Americans depend on cars to get to work, it would be disadvantageous to the economy (Wholf, 2025). This statement, and the unfortunate rolling back of climate regulations, inspired me to explore a relationship between car ownership and employment rate.</p>
+<p>So for this project I am going to explore the relationship between car ownership and employment rate in New York state. Due to its massive size, New York state relies heavily on cars to get to places of work and job opportunities. The question I would like to explore is how does car ownership determine the employment rate found in a particular county in New York state? Will we find places that have high car ownership to also have greater employment rate? And will it also show lower car ownership with low employment rate? The answers to these questions could be used to draft future economic policies, or be used in academic analyzes.</p>
+<p>All data used within this project came from Data.NY.Gov, New York’s official Open Data Portal.</p>
 </section>
 <section id="download-load-required-packages" class="level1">
 <h1>Download / Load Required Packages</h1>
@@ -227,7 +228,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"knitr"</span>)</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"sf"</span>)</span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"tigris"</span>)</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">tigris_use_cache =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"broom"</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">tigris_use_cache =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -259,7 +261,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">#'Sys.getenv("CENSUS_API_KEY")</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">#'Sys.getenv("CENSUS_API_KEY") #Must be able to obtain a census API key through the US Census</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>CountyNY_Pop <span class="ot">&lt;-</span> <span class="fu">get_acs</span>(<span class="at">geography =</span> <span class="st">"county"</span>,</span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>                        <span class="at">variables =</span> <span class="fu">c</span> (<span class="at">population =</span> <span class="st">"B01003_001"</span>),</span>
@@ -604,6 +606,64 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
+<section id="linear-regression-table-showing-the-relationship-between-car-ownership-and-employment-rate" class="level1">
+<h1>Linear Regression Table Showing the Relationship Between Car Ownership and Employment Rate</h1>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>Lin_Regression <span class="ot">&lt;-</span> <span class="fu">lm</span>(</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  employment_rate <span class="sc">~</span> Registrations_Per_1000,</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> Relationship_map</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>) <span class="co">#' This code is allowing us to create a new object, that is showing a linear model of the employment and registration data, using our relational map</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>Regression_Table <span class="ot">&lt;-</span> broom<span class="sc">::</span><span class="fu">tidy</span>(Lin_Regression) <span class="sc">%&gt;%</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(term <span class="sc">==</span> <span class="st">"Registrations_Per_1000"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">Slope =</span> estimate,</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">P-value</span><span class="st">`</span> <span class="ot">=</span> p.value</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>  )<span class="sc">%&gt;%</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">cols =</span> <span class="fu">everything</span>(),</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_to =</span> <span class="st">"Statistics"</span>,</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_to =</span> <span class="st">"Result"</span></span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a><span class="co">#' this code creates a regression table to show case; P.value and Slope. I used the pivot_longer function to make the table into rows instead of columns!</span></span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a>  Regression_Table,</span>
+<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a>  <span class="at">digits =</span> <span class="dv">7</span>,</span>
+<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption =</span> <span class="st">"The Linear Regression Table Showing Slope and P-value From the Relationship Map"</span></span>
+<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>The Linear Regression Table Showing Slope and P-value From the Relationship Map</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Statistics</th>
+<th style="text-align: right;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Slope</td>
+<td style="text-align: right;">0.0017991</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">P-value</td>
+<td style="text-align: right;">0.0000167</td>
+</tr>
+</tbody>
+</table>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co">#' this code creates a table using the knitr package, and I used my already regression_table to showcase the p.value and Slope</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
 <section id="is-there-a-relationship" class="level1">
 <h1>Is There a Relationship?</h1>
 <p>While it does seem to be the case that there is a relationship between car ownership and employment rate in NY, it is not the strongest correlation, only a .5 coefficient. Most of the counties tend to cluster around the upper right side of the scatterplot; however, they are going in an upward direction, indicating some positive relationship.</p>
@@ -613,11 +673,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Based on the research, there is a positive relationship between car ownership and employment rate. That being said, the relationship is not a strong one, as many counties have similar employment rates with vastly different levels of vehicle registrations.</p>
 <p>One thing to note is that this research does not suggest or argue that car ownership is the singular reason why employment is high or low in some areas. Various factors play a role in employment opportunities (education, access to services, etc.).</p>
 <p>There is an uneven spatial distribution of vehicle registrations. Rural areas where found to have higher density of vehicle registrations, while urban areas where found to have less per resident.</p>
-<p>These findings will help determine how environmental regulations on CO2 emissions should be implemented.</p>
+<p>The hope with this project is that the relationship found in this data, can be used to draft economic policies to help address individuals, who lack adequate means of transportation, to be able to have access to job opportunities.</p>
 </section>
 <section id="limitations" class="level1">
 <h1>Limitations</h1>
 <p>The vehicle registrations per 1,000 residents does not represent the percentage of residents that own a car, multiple cars can be registered under one person. Not a true representation of car ownership.</p>
+<p>Because of the massive difference between NYC car ownership from the rest of the state, it could have a bigger influence on this relationship. Further research should be done to examine how much of an influence NYC has on this relationship.</p>
 <p>Employment rate is calculated by dividing the number of employed people by the labor force. Labor force is not a representation of all people, only does who are unemployed or employed.</p>
 <p>This research uses county-level data, and therefore is not a great representation of individual needs. Places like NYC also have low car ownership, but great public transportation. Car ownership, by itself, is not a good indicator of employment rate!</p>
 
