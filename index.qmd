@@ -295,7 +295,7 @@ Lin_Regression <- lm(
   data = Relationship_map
 ) #' This code is allowing us to create a new object, that is showing a linear model of the employment and registration data, using our relational map
 
-Regression_Table <- broom::tidy(Employment_Model) %>%
+Regression_Table <- broom::tidy(Lin_Regression) %>%
   filter(term == "Registrations_Per_1000") %>%
   select(
     Slope = estimate,
